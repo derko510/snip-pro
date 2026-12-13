@@ -128,6 +128,9 @@ impl Settings {
     }
 
     pub fn save(&self) {
+        if cfg!(test) {
+            return; // tests never write the settings file
+        }
         let path = Self::file();
         let _ = std::fs::create_dir_all(crate::log::dir());
         match serde_json::to_string_pretty(self) {

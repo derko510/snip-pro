@@ -621,9 +621,9 @@ pub fn cancel(overlay: HWND) {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use std::sync::Mutex;
 
-    pub(crate) static QUEUE_LOCK: Mutex<()> = Mutex::new(());
+    /// One lock for every test that touches the global settings or app queue.
+    pub(crate) use crate::mainwin::APP_TEST_LOCK as QUEUE_LOCK;
 
     fn picture(w: u32, h: u32) -> Image {
         let mut img = Image::new(w, h);
@@ -663,7 +663,7 @@ pub(crate) mod tests {
 
     #[test]
     fn dragging_a_rectangle_returns_exactly_those_pixels() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let expected = picture(800, 600);
         let cmds = win::test_thread(move || {
@@ -690,7 +690,7 @@ pub(crate) mod tests {
 
     #[test]
     fn a_click_without_a_drag_does_not_snip() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let cmds = win::test_thread(|| {
             let hwnd = create(picture(800, 600), Rect::new(0, 0, 800, 600), Vec::new(), SnipMode::Rectangle, false);
@@ -705,7 +705,7 @@ pub(crate) mod tests {
 
     #[test]
     fn right_click_cancels() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let cmds = win::test_thread(|| {
             let hwnd = create(picture(800, 600), Rect::new(0, 0, 800, 600), Vec::new(), SnipMode::Rectangle, false);
@@ -721,7 +721,7 @@ pub(crate) mod tests {
 
     #[test]
     fn esc_and_cancel_close_without_snipping() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let cmds = win::test_thread(|| {
             let hwnd = create(picture(800, 600), Rect::new(0, 0, 800, 600), Vec::new(), SnipMode::Rectangle, false);
@@ -741,7 +741,7 @@ pub(crate) mod tests {
 
     #[test]
     fn full_screen_toolbar_button_snips_monitor() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let cmds = win::test_thread(|| {
             let hwnd = create(picture(800, 600), Rect::new(0, 0, 800, 600), Vec::new(), SnipMode::Rectangle, false);
@@ -762,7 +762,7 @@ pub(crate) mod tests {
 
     #[test]
     fn window_mode_snips_the_window_under_the_cursor() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let win_rect = Rect::new(150, 160, 320, 240);
         let cmds = win::test_thread(move || {
@@ -798,7 +798,7 @@ pub(crate) mod tests {
         }
         let dir = std::path::PathBuf::from(dir);
         let _ = std::fs::create_dir_all(&dir);
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let img = win::test_thread(|| {
             let hwnd = create(picture(800, 600), Rect::new(0, 0, 800, 600), Vec::new(), SnipMode::Rectangle, false);

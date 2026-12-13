@@ -531,7 +531,7 @@ mod tests {
 
     #[test]
     fn mark_up_posts_open_editor() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let img = sample_image(240, 160);
         let path = PathBuf::from(r"C:\Temp\Snip Pro 2026-01-01 120000.png");
@@ -558,7 +558,7 @@ mod tests {
 
     #[test]
     fn close_button_dismisses_without_opening_editor() {
-        let _g = QUEUE_LOCK.lock().unwrap();
+        let _g = QUEUE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let _ = app::drain();
         let img = sample_image(120, 80);
         let cmds = win::test_thread(move || {
