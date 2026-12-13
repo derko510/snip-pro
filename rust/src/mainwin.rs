@@ -464,7 +464,11 @@ impl MainWin {
         };
         match Self::load_full(item) {
             Some(img) => {
+                // Tests must never overwrite the real clipboard.
+                #[cfg(not(test))]
                 let ok = output::copy_to_clipboard(&img);
+                #[cfg(test)]
+                let ok = { let _ = &img; true };
                 self.set_notice(
                     hwnd,
                     if ok {
