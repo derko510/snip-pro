@@ -145,6 +145,9 @@ pub fn migrate_from_run_key() {
 
 /// Start menu shortcut "<channel::NAME>.lnk" pointing at this exe (skipped for exes under \target\).
 pub fn ensure_start_menu() {
+    if !crate::channel::RELEASE {
+        return; // dev builds never touch the Start menu
+    }
     let Ok(exe) = std::env::current_exe() else {
         return;
     };
