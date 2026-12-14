@@ -1,5 +1,5 @@
 """
-Live A/B stress test: Windows Snipping Tool vs C# Snip Pro vs Rust Snip Pro.
+Live A/B stress test: Windows Snipping Tool vs the installed Snip Pro.
 Tools run in interleaved blocks of 10 (rotating order). Each run: clear clipboard, press Win+Shift+S, wait for the overlay (foreground change),
 drag a 300x200 box, wait for a 300x200 image on the clipboard. Records success + timings.
 Aborts (and restores everything) if the cursor isn't where the script left it (user moved it).
@@ -12,10 +12,9 @@ u32, k32 = ctypes.windll.user32, ctypes.windll.kernel32
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
 
 LOCAL = os.environ["LOCALAPPDATA"]
-CS_EXE = os.path.join(LOCAL, r"Programs\SnipPro\SnipPro.exe")
-CS_SETTINGS = os.path.join(LOCAL, r"SnipPro\settings.json")
-RUST_EXE = r"C:\Users\derri\.cargo-targets\snip-pro\release\SnipPro.exe"
-RUST_DIR = os.path.join(os.environ["TEMP"], "snippro-stress")
+APP_EXE = os.path.join(LOCAL, r"Programs\SnipPro\SnipPro.exe")
+APP_SETTINGS = os.path.join(LOCAL, r"SnipPro\settings.json")
+SNIP_LOG = os.path.join(LOCAL, r"SnipPro\snip.log")
 SHOTS = os.path.join(os.environ["USERPROFILE"], r"OneDrive\Pictures\Screenshots")
 
 # ---------------------------------------------------------------- input
@@ -147,6 +146,13 @@ def input_desktop():
     u32.GetUserObjectInformationW(h, 2, buf, 512, ctypes.byref(n)); u32.CloseDesktop(h)
     return buf.value
 
+def snip_count():
+    try:
+        with open(SNIP_LOG, encoding="utf-8", errors="replace") as f:
+            return sum(1 for line in f if " snip " in line)
+    except OSError:
+        return 0
+
 def run_block(name, results, n):
     rs = results.setdefault(name, [])
     for _ in range(n):
@@ -161,7 +167,13 @@ def run_block(name, results, n):
                 results.setdefault("skipped_system_dialog", []).append(name)
                 print(f"  {name}: skipped (system dialog in front)", flush=True)
                 time.sleep(2); continue
+        log0 = snip_count()
         r = one_snip()
+        time.sleep(0.2)
+        # Who took it? Snip Pro logs every snip; Windows' tool doesn't. Catches a third tool answering.
+        r["by_snippro"] = snip_count() > log0
+        if r["ok"] and r["by_snippro"] != (name == "snippro"):
+            r["ok"] = False; r["wrong_tool"] = True
         r["fg_before"] = fg
         r["blocked_inputs"] = sent_short[0]
         if not r["ok"]:
@@ -177,11 +189,11 @@ def run_block(name, results, n):
 def ps(cmd):
     return subprocess.run(["powershell", "-NoProfile", "-Command", cmd], capture_output=True, text=True).stdout
 
-def stop_cs():
+def stop_app():
     ps("Get-Process SnipPro -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '*Programs\\SnipPro*' } | Stop-Process -Force")
 
-def stop_rust():
-    ps("Get-Process SnipPro -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '*cargo-targets*' } | Stop-Process -Force")
+def other_snippers():
+    return ps("(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^(Snipe|ShareX|Greenshot|Lightshot|Flameshot|Snagit)' -or ($_.ProcessName -eq 'SnipPro' -and $_.Path -notlike '*Programs\\SnipPro*') }).ProcessName").split()
 
 def snipping_tool_crashes():
     out = ps("(Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000; StartTime=(Get-Date).AddHours(-1)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'SnippingTool|ScreenClippingHost' }).Count")
@@ -193,37 +205,34 @@ def main():
     time.sleep(15)
     shots_before = set(glob.glob(os.path.join(SHOTS, "*")))
     started = time.time()
-    backup = CS_SETTINGS + ".stress-backup"
-    shutil.copy2(CS_SETTINGS, backup)
+    backup = APP_SETTINGS + ".stress-backup"
+    shutil.copy2(APP_SETTINGS, backup)
     subprocess.run(["schtasks", "/change", "/tn", "SnipPro", "/disable"], capture_output=True)
     crashes0 = snipping_tool_crashes()
     move(*cursor())
-    os.makedirs(RUST_DIR, exist_ok=True)
-    json.dump({"FirstRunDone": True, "HotkeySnip": "Win+Shift+S", "AutoSave": False, "Mode": 0}, open(os.path.join(RUST_DIR, "settings.json"), "w"))
-    s = json.load(open(CS_SETTINGS, encoding="utf-8-sig")); s["AutoSave"] = False; s["Mode"] = 0
-    json.dump(s, open(CS_SETTINGS, "w"))
-    rust_env = dict(os.environ, SNIPPRO_DIR=RUST_DIR)
+    s = json.load(open(APP_SETTINGS, encoding="utf-8-sig")); s["AutoSave"] = False; s["Mode"] = 0
+    json.dump(s, open(APP_SETTINGS, "w"))
     BLOCK = 10
     try:
-        # Interleaved blocks so anything that disturbs the desktop hits all three tools equally.
+        others = other_snippers()
+        if others:
+            raise Abort(f"other screenshot tools running: {others}")
+        # Interleaved blocks so anything that disturbs the desktop hits both tools equally.
         for rnd in range(RUNS // BLOCK):
             print(f"== round {rnd+1}/{RUNS // BLOCK}", flush=True)
-            order = ["windows", "rust", "csharp"]
-            order = order[rnd % 3:] + order[:rnd % 3]
+            order = ["windows", "snippro"] if rnd % 2 == 0 else ["snippro", "windows"]
             for name in order:
-                stop_rust(); stop_cs(); time.sleep(1.2)
-                if name == "rust": subprocess.Popen([RUST_EXE, "--background"], env=rust_env); time.sleep(1.5)
-                if name == "csharp": subprocess.Popen([CS_EXE, "--background"]); time.sleep(3.5)
+                stop_app(); time.sleep(1.2)
+                if name == "snippro": subprocess.Popen([APP_EXE, "--background"]); time.sleep(1.5)
                 run_block(name, results, BLOCK)
         results["windows_crashes"] = snipping_tool_crashes() - crashes0
     except Abort as e:
         results["aborted"] = str(e); print("ABORTED:", e, flush=True)
     finally:
-        stop_rust()
-        stop_cs(); time.sleep(1)
-        shutil.copy2(backup, CS_SETTINGS); os.remove(backup)
+        stop_app(); time.sleep(1)
+        shutil.copy2(backup, APP_SETTINGS); os.remove(backup)
         subprocess.run(["schtasks", "/change", "/tn", "SnipPro", "/enable"], capture_output=True)
-        subprocess.Popen([CS_EXE, "--background"])
+        subprocess.Popen([APP_EXE, "--background"])
         # Windows' tool auto-saves each snip: remove only files it created during this test.
         new = [f for f in set(glob.glob(os.path.join(SHOTS, "*"))) - shots_before if os.path.getctime(f) >= started - 1 and os.path.basename(f).startswith("Screenshot")]
         for f in new:
