@@ -1,6 +1,6 @@
 """
 Live A/B stress test: Windows Snipping Tool vs C# Snip Pro vs Rust Snip Pro.
-Each run: clear clipboard, press Win+Shift+S, wait for the overlay (foreground change),
+Tools run in interleaved blocks of 10 (rotating order). Each run: clear clipboard, press Win+Shift+S, wait for the overlay (foreground change),
 drag a 300x200 box, wait for a 300x200 image on the clipboard. Records success + timings.
 Aborts (and restores everything) if the cursor isn't where the script left it (user moved it).
 """
@@ -30,9 +30,11 @@ class U(ctypes.Union):
 class INPUT(ctypes.Structure):
     _fields_ = [("type", wt.DWORD), ("u", U)]
 
+sent_short = [0]
 def send(*inputs):
     arr = (INPUT * len(inputs))(*inputs)
-    u32.SendInput(len(inputs), arr, ctypes.sizeof(INPUT))
+    n = u32.SendInput(len(inputs), arr, ctypes.sizeof(INPUT))
+    if n != len(inputs): sent_short[0] += 1  # blocked (UIPI / secure desktop)
 
 def key(vk, up=False):
     i = INPUT(type=1); i.u.ki = KI(vk, 0, 2 if up else 0, 0, 0)
@@ -126,18 +128,50 @@ def one_snip():
         esc(); time.sleep(1.0)  # close anything left open
     return {"ok": ok, "overlay_ms": overlay_ms, "total_ms": round(done_ms, 1), "clip": size}
 
-def run_tool(name, results):
-    print(f"== {name}", flush=True)
-    rs = []
-    for i in range(RUNS):
-        r = one_snip(); rs.append(r)
-        if not r["ok"]: print(f"  run {i+1}: FAIL {r}", flush=True)
+def describe_fg():
+    h = u32.GetForegroundWindow()
+    cls = ctypes.create_unicode_buffer(256); u32.GetClassNameW(h, cls, 256)
+    pid = wt.DWORD(); u32.GetWindowThreadProcessId(h, ctypes.byref(pid))
+    name = ""
+    hp = k32.OpenProcess(0x1000, False, pid.value)
+    if hp:
+        buf = ctypes.create_unicode_buffer(512); n = wt.DWORD(512)
+        if k32.QueryFullProcessImageNameW(hp, 0, buf, ctypes.byref(n)): name = os.path.basename(buf.value)
+        k32.CloseHandle(hp)
+    return f"{name}:{cls.value}"
+
+def input_desktop():
+    h = u32.OpenInputDesktop(0, False, 0x0001)
+    if not h: return "unreadable"
+    buf = ctypes.create_unicode_buffer(256); n = wt.DWORD()
+    u32.GetUserObjectInformationW(h, 2, buf, 512, ctypes.byref(n)); u32.CloseDesktop(h)
+    return buf.value
+
+def run_block(name, results, n):
+    rs = results.setdefault(name, [])
+    for _ in range(n):
+        sent_short[0] = 0
+        fg = describe_fg()
+        if "Shell_SystemDialog" in fg or "PickerHost" in fg:
+            # A system dialog owns the keyboard; no tool can get the hotkey. Don't count it against anyone.
+            esc(); time.sleep(1.0)
+            u32.SetForegroundWindow(u32.GetShellWindow()); time.sleep(0.3)
+            fg = describe_fg()
+            if "Shell_SystemDialog" in fg or "PickerHost" in fg:
+                results.setdefault("skipped_system_dialog", []).append(name)
+                print(f"  {name}: skipped (system dialog in front)", flush=True)
+                time.sleep(2); continue
+        r = one_snip()
+        r["fg_before"] = fg
+        r["blocked_inputs"] = sent_short[0]
+        if not r["ok"]:
+            r["fg_after"] = describe_fg(); r["desktop"] = input_desktop()
+            print(f"  {name} run {len(rs)+1}: FAIL {r}", flush=True)
+        rs.append(r)
         time.sleep(0.6)
         u32.SetForegroundWindow(u32.GetShellWindow())  # neutral foreground for the next run
         time.sleep(0.1)
-    results[name] = rs
-    ok = sum(r["ok"] for r in rs)
-    print(f"  {ok}/{len(rs)} ok", flush=True)
+    print(f"  {name}: {sum(r['ok'] for r in rs)}/{len(rs)} ok so far", flush=True)
 
 # ---------------------------------------------------------------- environment control
 def ps(cmd):
@@ -164,25 +198,24 @@ def main():
     subprocess.run(["schtasks", "/change", "/tn", "SnipPro", "/disable"], capture_output=True)
     crashes0 = snipping_tool_crashes()
     move(*cursor())
+    os.makedirs(RUST_DIR, exist_ok=True)
+    json.dump({"FirstRunDone": True, "HotkeySnip": "Win+Shift+S", "AutoSave": False, "Mode": 0}, open(os.path.join(RUST_DIR, "settings.json"), "w"))
+    s = json.load(open(CS_SETTINGS, encoding="utf-8-sig")); s["AutoSave"] = False; s["Mode"] = 0
+    json.dump(s, open(CS_SETTINGS, "w"))
+    rust_env = dict(os.environ, SNIPPRO_DIR=RUST_DIR)
+    BLOCK = 10
     try:
-        # 1. Windows Snipping Tool (Snip Pro stopped so Win+Shift+S reaches Windows)
-        stop_cs(); time.sleep(1.5)
-        run_tool("windows", results)
+        # Interleaved blocks so anything that disturbs the desktop hits all three tools equally.
+        for rnd in range(RUNS // BLOCK):
+            print(f"== round {rnd+1}/{RUNS // BLOCK}", flush=True)
+            order = ["windows", "rust", "csharp"]
+            order = order[rnd % 3:] + order[:rnd % 3]
+            for name in order:
+                stop_rust(); stop_cs(); time.sleep(1.2)
+                if name == "rust": subprocess.Popen([RUST_EXE, "--background"], env=rust_env); time.sleep(1.5)
+                if name == "csharp": subprocess.Popen([CS_EXE, "--background"]); time.sleep(3.5)
+                run_block(name, results, BLOCK)
         results["windows_crashes"] = snipping_tool_crashes() - crashes0
-
-        # 2. Rust Snip Pro (isolated settings, Win+Shift+S, no auto-save)
-        os.makedirs(RUST_DIR, exist_ok=True)
-        json.dump({"FirstRunDone": True, "HotkeySnip": "Win+Shift+S", "AutoSave": False, "Mode": 0}, open(os.path.join(RUST_DIR, "settings.json"), "w"))
-        env = dict(os.environ, SNIPPRO_DIR=RUST_DIR)
-        subprocess.Popen([RUST_EXE, "--background"], env=env); time.sleep(2)
-        run_tool("rust", results)
-        stop_rust(); time.sleep(1)
-
-        # 3. C# Snip Pro (installed; auto-save off for the test)
-        s = json.load(open(CS_SETTINGS, encoding="utf-8-sig")); s["AutoSave"] = False; s["Mode"] = 0
-        json.dump(s, open(CS_SETTINGS, "w"))
-        subprocess.Popen([CS_EXE, "--background"]); time.sleep(4)
-        run_tool("csharp", results)
     except Abort as e:
         results["aborted"] = str(e); print("ABORTED:", e, flush=True)
     finally:
