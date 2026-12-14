@@ -44,7 +44,18 @@ cargo test
 
 The original C# (.NET 8) version is still in the repo root and was released as v1.0.0.
 
-`tools/stress.py` is a live A/B test against Windows' Snipping Tool: it takes over the mouse and keyboard for about 13 minutes. Make sure no other screenshot tool is running while it does, or that tool may answer Win+Shift+S instead.
+## Stress test
+
+`tools/stress.py` is a live A/B test against Windows' Snipping Tool. It presses Win+Shift+S, drags a 300×200 box and waits for the image on the clipboard, alternating the two tools in blocks of 10. It takes over the mouse and keyboard for about 9 minutes, stops if you move the mouse, refuses to run while another screenshot tool is open, and checks Snip Pro's log after every snip to confirm which tool took it.
+
+Latest run (Dec 14 2026, Windows 11, 2560×1440, 200 snips; raw data in [`tools/results`](tools/results)):
+
+| | Snips that worked | Selection overlay appears (median / p95 / worst) | Snip on clipboard (median / worst) |
+| --- | --- | --- | --- |
+| Windows Snipping Tool | 100/100 | 294 / 304 / 316 ms | 676 / 719 ms |
+| **Snip Pro 1.1.1** | **100/100** | **70 / 81 / 92 ms** | **392 / 411 ms** |
+
+Neither tool crashed or missed a snip in this run, so it shows speed rather than reliability: the Snipping Tool crashes that started this project (22 in three days) are too rare to show up in 100 tries.
 
 ## Shortcuts
 

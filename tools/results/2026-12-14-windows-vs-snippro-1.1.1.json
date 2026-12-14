@@ -1,0 +1,2408 @@
+{
+ "windows": [
+  {
+   "ok": true,
+   "overlay_ms": 315.6999000002543,
+   "total_ms": 718.6,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "T3 Code (Beta).exe:Chrome_WidgetWin_1",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 297.21579999932146,
+   "total_ms": 687.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 302.53539999830537,
+   "total_ms": 679.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.5131000000838,
+   "total_ms": 672.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 286.96820000004664,
+   "total_ms": 679.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 286.070699999982,
+   "total_ms": 664.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 288.96119999990333,
+   "total_ms": 668.1,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 308.8133999990532,
+   "total_ms": 696.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 286.6013999991992,
+   "total_ms": 673.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 299.63820000011765,
+   "total_ms": 686.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 301.24330000035116,
+   "total_ms": 677.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 299.87919999985024,
+   "total_ms": 677.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 295.79150000063237,
+   "total_ms": 673.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 287.16739999981655,
+   "total_ms": 664.1,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 288.74309999991965,
+   "total_ms": 666.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 286.91969999999856,
+   "total_ms": 677.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.6751000007498,
+   "total_ms": 668.0,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 287.6981000008527,
+   "total_ms": 674.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 295.60209999908693,
+   "total_ms": 676.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 294.86269999870274,
+   "total_ms": 692.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 285.6773000003159,
+   "total_ms": 667.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 287.64459999911196,
+   "total_ms": 675.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.95359999903303,
+   "total_ms": 679.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 284.2227000001003,
+   "total_ms": 662.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 302.25179999979446,
+   "total_ms": 679.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.10880000007455,
+   "total_ms": 668.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 303.76740000065183,
+   "total_ms": 689.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 294.93710000133433,
+   "total_ms": 675.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.11770000054094,
+   "total_ms": 672.1,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 294.059500000003,
+   "total_ms": 701.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 300.01520000041637,
+   "total_ms": 688.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 285.7448000013392,
+   "total_ms": 664.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 290.76660000100674,
+   "total_ms": 667.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 290.9794999995938,
+   "total_ms": 667.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.03419999955804,
+   "total_ms": 681.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 297.28740000064136,
+   "total_ms": 675.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.3964999984746,
+   "total_ms": 677.1,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 284.40500000033353,
+   "total_ms": 663.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 293.0404999988241,
+   "total_ms": 678.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 292.61309999856167,
+   "total_ms": 673.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 292.41860000001907,
+   "total_ms": 668.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 297.1593000002031,
+   "total_ms": 686.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 294.6944999985135,
+   "total_ms": 678.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.9059999999736,
+   "total_ms": 666.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.4890999996278,
+   "total_ms": 678.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 298.3096999996633,
+   "total_ms": 687.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 290.3179999993881,
+   "total_ms": 668.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.6780999999464,
+   "total_ms": 666.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 295.6281000006129,
+   "total_ms": 684.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.51360000025306,
+   "total_ms": 701.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.20600000089325,
+   "total_ms": 674.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.25990000061574,
+   "total_ms": 666.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 299.38249999941036,
+   "total_ms": 690.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 288.19389999989653,
+   "total_ms": 664.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.0901999995258,
+   "total_ms": 673.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.79800000019895,
+   "total_ms": 670.0,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 290.9448999998858,
+   "total_ms": 668.1,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 298.2706999991933,
+   "total_ms": 674.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.15369999919494,
+   "total_ms": 672.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 301.1680999989039,
+   "total_ms": 676.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.02180000154476,
+   "total_ms": 668.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.6864000009082,
+   "total_ms": 683.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 287.08650000044145,
+   "total_ms": 663.5,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.3540000008652,
+   "total_ms": 667.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 297.26770000161196,
+   "total_ms": 674.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 306.2497999999323,
+   "total_ms": 683.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 286.040500001036,
+   "total_ms": 674.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 288.55060000023514,
+   "total_ms": 666.1,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.6883999983402,
+   "total_ms": 669.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.8734999994922,
+   "total_ms": 702.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 306.5954000012425,
+   "total_ms": 684.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 300.7670999995753,
+   "total_ms": 677.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 293.6578999997437,
+   "total_ms": 681.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 288.5493999983737,
+   "total_ms": 669.0,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 290.94769999937853,
+   "total_ms": 678.2,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.6535999993357,
+   "total_ms": 670.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.34660000049917,
+   "total_ms": 667.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.51339999873016,
+   "total_ms": 684.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 300.815299999158,
+   "total_ms": 686.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 293.8487999999779,
+   "total_ms": 671.0,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 292.8197999990516,
+   "total_ms": 681.7,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 301.14030000004277,
+   "total_ms": 677.6,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 299.92179999862856,
+   "total_ms": 679.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 295.29749999892374,
+   "total_ms": 671.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 294.10880000068573,
+   "total_ms": 681.0,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 286.3717000000179,
+   "total_ms": 668.0,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 291.89880000012636,
+   "total_ms": 679.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 301.34259999977075,
+   "total_ms": 681.3,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 302.8031000012561,
+   "total_ms": 677.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 301.8699000003835,
+   "total_ms": 710.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 298.5251000009157,
+   "total_ms": 678.1,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 294.77760000008857,
+   "total_ms": 672.0,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.1477000008017,
+   "total_ms": 673.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 296.4505999989342,
+   "total_ms": 677.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 301.48729999928037,
+   "total_ms": 689.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 292.865499999607,
+   "total_ms": 679.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 293.35879999962344,
+   "total_ms": 673.8,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 289.1999000003125,
+   "total_ms": 667.6,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 295.3317000010429,
+   "total_ms": 683.9,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 293.4747999988758,
+   "total_ms": 681.4,
+   "clip": [
+    300,
+    200
+   ],
+   "by_snippro": false,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  }
+ ],
+ "snippro": [
+  {
+   "ok": true,
+   "overlay_ms": 91.70470000026398,
+   "total_ms": 410.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 75.54929999969318,
+   "total_ms": 401.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 76.81309999861696,
+   "total_ms": 404.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 79.22559999860823,
+   "total_ms": 401.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 72.51369999903545,
+   "total_ms": 401.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.67730000017036,
+   "total_ms": 400.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.11229999989155,
+   "total_ms": 390.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.75269999950251,
+   "total_ms": 391.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.45280000056664,
+   "total_ms": 402.4,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.87189999967813,
+   "total_ms": 394.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 80.74370000031195,
+   "total_ms": 402.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 67.23230000170588,
+   "total_ms": 387.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.93320000037784,
+   "total_ms": 391.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 67.38549999863608,
+   "total_ms": 388.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.9166000013065,
+   "total_ms": 390.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.73479999962728,
+   "total_ms": 390.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.41700000061246,
+   "total_ms": 400.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.08349999887287,
+   "total_ms": 390.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.45759999912116,
+   "total_ms": 393.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.73889999992389,
+   "total_ms": 391.3,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 81.36030000059691,
+   "total_ms": 410.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.68310000067868,
+   "total_ms": 400.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.4996999995492,
+   "total_ms": 391.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.04240000060236,
+   "total_ms": 392.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.39239999903657,
+   "total_ms": 400.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.05380000029982,
+   "total_ms": 393.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.68630000160192,
+   "total_ms": 391.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.78739999997197,
+   "total_ms": 398.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.72200000059092,
+   "total_ms": 391.6,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.65460000012536,
+   "total_ms": 399.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 82.58899999964342,
+   "total_ms": 403.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.85609999942244,
+   "total_ms": 394.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 64.54680000024382,
+   "total_ms": 385.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.12719999975525,
+   "total_ms": 387.4,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.96420000116632,
+   "total_ms": 388.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.93600000007427,
+   "total_ms": 400.3,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.63850000040838,
+   "total_ms": 384.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.46069999907922,
+   "total_ms": 392.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.7564000003913,
+   "total_ms": 399.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.93960000120569,
+   "total_ms": 385.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 80.12500000040745,
+   "total_ms": 399.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.36379999954079,
+   "total_ms": 391.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.58179999896674,
+   "total_ms": 393.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.61959999898681,
+   "total_ms": 390.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.97159999991709,
+   "total_ms": 391.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.29829999919457,
+   "total_ms": 398.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.86609999916982,
+   "total_ms": 393.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.53479999901901,
+   "total_ms": 390.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.2481999994925,
+   "total_ms": 399.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 65.77180000022054,
+   "total_ms": 394.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 79.69149999917136,
+   "total_ms": 400.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.06250000106229,
+   "total_ms": 391.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.61359999877459,
+   "total_ms": 390.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.15470000078494,
+   "total_ms": 400.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.36560000051395,
+   "total_ms": 391.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 64.8235000007844,
+   "total_ms": 385.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 67.58880000052159,
+   "total_ms": 387.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.67379999998957,
+   "total_ms": 387.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 67.43939999978465,
+   "total_ms": 387.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.45579999976326,
+   "total_ms": 399.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 76.65909999923315,
+   "total_ms": 396.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 64.54819999999017,
+   "total_ms": 385.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.85879999976896,
+   "total_ms": 399.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 72.38429999961227,
+   "total_ms": 391.4,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.29189999957453,
+   "total_ms": 390.6,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.08870000047318,
+   "total_ms": 390.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.72659999903408,
+   "total_ms": 400.3,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 65.23989999914193,
+   "total_ms": 385.6,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.43909999993048,
+   "total_ms": 392.3,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.81019999895943,
+   "total_ms": 391.4,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 79.8263999986375,
+   "total_ms": 400.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.1322999985714,
+   "total_ms": 386.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.0290999985591,
+   "total_ms": 388.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.82330000048387,
+   "total_ms": 389.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.09029999890481,
+   "total_ms": 388.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.09069999892381,
+   "total_ms": 390.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.89890000113519,
+   "total_ms": 388.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.22850000066683,
+   "total_ms": 391.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.18020000032266,
+   "total_ms": 397.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.29429999965942,
+   "total_ms": 397.6,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 80.90609999999288,
+   "total_ms": 408.3,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.14690000060364,
+   "total_ms": 385.3,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 67.79359999927692,
+   "total_ms": 400.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 66.23529999887978,
+   "total_ms": 386.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.14479999998002,
+   "total_ms": 397.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.93490000079328,
+   "total_ms": 397.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 69.91440000092553,
+   "total_ms": 388.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.37940000009257,
+   "total_ms": 389.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.1754000003566,
+   "total_ms": 391.4,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.32129999970493,
+   "total_ms": 391.0,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 80.38649999980407,
+   "total_ms": 399.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.51730000057432,
+   "total_ms": 391.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.3691999988223,
+   "total_ms": 391.6,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.33550000051036,
+   "total_ms": 390.1,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 65.34719999945082,
+   "total_ms": 392.2,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.38830000055896,
+   "total_ms": 393.3,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.63919999927748,
+   "total_ms": 390.5,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 70.07019999946351,
+   "total_ms": 389.7,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.45870000022114,
+   "total_ms": 392.9,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  },
+  {
+   "ok": true,
+   "overlay_ms": 71.50820000060776,
+   "total_ms": 391.8,
+   "clip": [
+    301,
+    201
+   ],
+   "by_snippro": true,
+   "fg_before": "explorer.exe:Progman",
+   "blocked_inputs": 0
+  }
+ ],
+ "windows_crashes": 0,
+ "removed_windows_autosaves": 0
+}
