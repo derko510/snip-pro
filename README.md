@@ -6,7 +6,7 @@ A fast, dependable replacement for the Windows Snipping Tool. Press **Win+Shift+
 
 I take a lot of screenshots, and Win+Shift+S kept failing on me. Sometimes nothing happened. Sometimes it just captured an error. When I looked at the Windows event log, the built-in Snipping Tool had crashed 22 times in three days, and every crash was a screenshot I didn't get.
 
-So I built Snip Pro to do the same job without the flakiness. It keeps running in the background, even with its window closed. Pressing the shortcut doesn't have to launch anything that can crash, and if Windows ever drops the shortcut, Snip Pro re-arms it on its own.
+So I built Snip Pro to do the same job without the flakiness. It's written in Rust: the whole app is a single 0.9 MB exe that uses about 3 MB of memory while it waits for the shortcut. It keeps running in the background, even with its window closed. Pressing the shortcut doesn't have to launch anything that can crash, and if Windows ever drops the shortcut, Snip Pro re-arms it on its own.
 
 ## What it does
 
@@ -22,7 +22,7 @@ So I built Snip Pro to do the same job without the flakiness. It keeps running i
 ## How it stays reliable
 
 - A low-level keyboard hook catches Win+Shift+S before Windows does. It runs on its own thread, does no work inside the callback, and is re-installed every 10 seconds and after sleep or unlock. Windows silently removes hooks that stall, so this matters.
-- Captures use Windows.Graphics.Capture, which is GPU-based and correct on HDR monitors. If that fails for any reason, it falls back to a GDI capture.
+- Captures use GDI, which is fast and needs no GPU device kept in memory. On HDR monitors it switches to Windows.Graphics.Capture so colours come out right, and releases it again after a minute idle.
 - Clipboard writes retry, because other apps sometimes hold the clipboard open.
 
 ## Install
@@ -33,12 +33,18 @@ If the release is unsigned, Windows SmartScreen may warn you the first time. Cli
 
 ## Build
 
-You need the .NET 8 SDK.
+You need Rust (stable, MSVC toolchain).
 
 ```powershell
-.\build.ps1          # self-contained single exe -> dist\SnipPro.exe
-dotnet build         # debug build
+cd rust
+$env:SNIPPRO_CHANNEL = "release"; cargo build --release   # the real app -> target\release\SnipPro.exe
+cargo build --release                                      # dev build: separate settings, Ctrl+Alt+F9, won't touch an installed copy
+cargo test
 ```
+
+The original C# (.NET 8) version is still in the repo root and was released as v1.0.0.
+
+`tools/stress.py` is a live A/B test against Windows' Snipping Tool: it takes over the mouse and keyboard for about 13 minutes. In the last run (300 snips, tools interleaved) all three tools scored 100/100, and Snip Pro had the steadiest timing: the selection overlay appeared within 71 ms in 95% of runs, against 177 ms for Windows.
 
 ## Shortcuts
 
