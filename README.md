@@ -44,7 +44,7 @@ cargo test
 
 The original C# (.NET 8) version is still in the repo root and was released as v1.0.0.
 
-`tools/stress.py` is a live A/B test against Windows' Snipping Tool: it takes over the mouse and keyboard for about 13 minutes. In the last run (300 snips, tools interleaved) all three tools scored 100/100, and Snip Pro had the steadiest timing: the selection overlay appeared within 71 ms in 95% of runs, against 177 ms for Windows.
+`tools/stress.py` is a live A/B test against Windows' Snipping Tool: it takes over the mouse and keyboard for about 13 minutes. Make sure no other screenshot tool is running while it does, or that tool may answer Win+Shift+S instead.
 
 ## Shortcuts
 

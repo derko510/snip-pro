@@ -34,7 +34,20 @@ use windows::Win32::System::RemoteDesktop::{WTSRegisterSessionNotification, NOTI
 use windows::Win32::System::Threading::*;
 use windows::Win32::UI::WindowsAndMessaging::*;
 
+#[cfg(debug_assertions)]
+unsafe extern "system" fn dbg_veh(info: *mut windows::Win32::System::Diagnostics::Debug::EXCEPTION_POINTERS) -> i32 {
+    let rec = &*(*info).ExceptionRecord;
+    if rec.ExceptionCode.0 as u32 == 0xC0000005 {
+        logf!("AV at {:?}\n{}", rec.ExceptionAddress, std::backtrace::Backtrace::force_capture());
+    }
+    0 // EXCEPTION_CONTINUE_SEARCH
+}
+
 fn main() {
+    #[cfg(debug_assertions)]
+    unsafe {
+        windows::Win32::System::Diagnostics::Debug::AddVectoredExceptionHandler(1, Some(dbg_veh));
+    }
     std::panic::set_hook(Box::new(|info| logf!("panic: {info}")));
     unsafe {
         let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);

@@ -243,9 +243,10 @@ pub fn measure(text: &str, font: &Font) -> (i32, i32) {
     unsafe {
         let dc = CreateCompatibleDC(None);
         let old = SelectObject(dc, font.hfont.into());
-        let w: Vec<u16> = text.encode_utf16().collect();
+        // Keep a terminator so even "" passes a real pointer (an empty Vec's pointer is dangling).
+        let w: Vec<u16> = text.encode_utf16().chain(std::iter::once(0)).collect();
         let mut sz = SIZE::default();
-        let _ = GetTextExtentPoint32W(dc, &w, &mut sz);
+        let _ = GetTextExtentPoint32W(dc, &w[..w.len() - 1], &mut sz);
         SelectObject(dc, old);
         let _ = DeleteDC(dc);
         (sz.cx, sz.cy)
@@ -606,6 +607,10 @@ impl Canvas {
     /// ClearType text through GDI (window/off-screen DC canvases). Flags: LEFT/CENTER/RIGHT, VCENTER,
     /// END_ELLIPSIS, PATH_ELLIPSIS, WRAP. Ignores the world transform.
     pub fn text(&mut self, s: &str, font: &Font, r: Rect, c: Color, flags: u32) {
+        // Nothing to draw, and DrawTextW crashes on the dangling pointer of an empty buffer.
+        if s.is_empty() {
+            return;
+        }
         if self.hdc.is_invalid() {
             self.text_aa(s, &font.family, font.px, r.f(), c, flags);
             return;
@@ -629,6 +634,9 @@ impl Canvas {
     /// Anti-aliased GDI+ text that follows the world transform and draws on Bitmap canvases
     /// (editor text marks). `px` is the em size in canvas units.
     pub fn text_aa(&mut self, s: &str, family: &str, px: f32, r: RectF, c: Color, flags: u32) {
+        if s.is_empty() {
+            return;
+        }
         unsafe {
             let fam_w = wide(family);
             let mut fam: *mut GpFontFamily = std::ptr::null_mut();
@@ -646,7 +654,8 @@ impl Canvas {
                 GdipSetStringFormatFlags(fmt, 0x1000 /*NoWrap*/);
             }
             let b = Self::brush(c);
-            let text: Vec<u16> = s.encode_utf16().collect();
+            let text: Vec<u16> = s.encode_utf16().chain(std::iter::once(0)).collect();
+            let text = &text[..text.len() - 1];
             let layout = windows::Win32::Graphics::GdiPlus::RectF { X: r.x, Y: r.y, Width: r.w, Height: r.h };
             GdipDrawString(self.g, PCWSTR(text.as_ptr()), text.len() as i32, font, &layout, fmt, b as *mut GpBrush);
             GdipDeleteBrush(b as *mut GpBrush);
@@ -762,6 +771,19 @@ mod tests {
         assert_eq!(img.get(20, 60), [0, 0, 255, 255]); // red image
         let lit = (90..190).flat_map(|x| (10..40).map(move |y| (x, y))).filter(|&(x, y)| img.get(x, y)[1] > 128).count();
         assert!(lit > 50, "text pixels: {lit}");
+    }
+
+    #[test]
+    fn empty_text_is_safe() {
+        // Regression: an empty label (e.g. a thumbnail's size before it loads) crashed DrawTextW.
+        let f = Font::new(false, 12.0);
+        let _ = measure("", &f);
+        render_offscreen(100, 40, |c| {
+            for flags in [0, VCENTER | RIGHT, VCENTER | END_ELLIPSIS, WRAP] {
+                c.text("", &f, Rect::new(0, 0, 100, 20), Color::rgb(255, 255, 255), flags);
+            }
+            c.text_aa("", "Segoe UI", 12.0, RectF::new(0.0, 0.0, 100.0, 20.0), Color::rgb(255, 255, 255), 0);
+        });
     }
 
     #[test]

@@ -1,6 +1,6 @@
 [package]
 name = "snip-pro"
-version = "1.1.0"
+version = "1.1.1"
 edition = "2021"
 description = "Snip Pro: a fast, reliable replacement for the Windows Snipping Tool"
 build = "build.rs"
@@ -38,6 +38,8 @@ features = [
   "Win32_System_ProcessStatus",
   "Win32_System_Registry",
   "Win32_System_Power",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_Kernel",
   "Win32_System_RemoteDesktop",
   "Win32_System_SystemInformation",
   "Win32_System_SystemServices",

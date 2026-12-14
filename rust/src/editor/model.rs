@@ -316,7 +316,9 @@ pub fn measure_text_line(line: &str, px: f32) -> f32 {
         // NoWrap (0x1000) | MeasureTrailingSpaces (0x0800)
         GdipSetStringFormatFlags(fmt, 0x1000 | 0x0800);
 
-        let wide: Vec<u16> = line.encode_utf16().collect();
+        // Terminated so an empty line still passes a real pointer.
+        let wide: Vec<u16> = line.encode_utf16().chain(std::iter::once(0)).collect();
+        let wide = &wide[..wide.len() - 1];
         let layout = windows::Win32::Graphics::GdiPlus::RectF {
             X: 0.0,
             Y: 0.0,
