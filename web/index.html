@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snip Pro: a Snipping Tool replacement for Windows</title>
+<meta name="description" content="Snip Pro replaces the Windows Snipping Tool. Press Win+Shift+S, drag, and the snip is on your clipboard and saved as a PNG. A free, open-source 0.9 MB Rust app that keeps the shortcut working.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Snip Pro: Win+Shift+S that works every time">
+<meta property="og:description" content="A free, open-source replacement for the Windows Snipping Tool. Press Win+Shift+S, drag, done. Clipboard and PNG, markup editor, and a shortcut that re-arms itself.">
+<meta property="og:image" content="https://snip-pro.vercel.app/demo-poster.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Snip Pro: Win+Shift+S that works every time">
+<meta name="twitter:description" content="A free, open-source replacement for the Windows Snipping Tool.">
+<meta name="twitter:image" content="https://snip-pro.vercel.app/demo-poster.png">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script src="results.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <a class="brand" href="#" aria-label="Snip Pro home">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+      <span>Snip Pro</span>
+    </a>
+    <nav class="top__nav" aria-label="Sections">
+      <a href="#try">Try it</a>
+      <a href="#features">Features</a>
+      <a href="#reliable">Reliability</a>
+      <a href="#benchmark">Benchmark</a>
+      <a href="https://github.com/derko510/snip-pro">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="snipframe" id="heroFrame">
+      <span class="snipframe__c snipframe__c--tl" aria-hidden="true"></span>
+      <span class="snipframe__c snipframe__c--tr" aria-hidden="true"></span>
+      <span class="snipframe__c snipframe__c--bl" aria-hidden="true"></span>
+      <span class="snipframe__c snipframe__c--br" aria-hidden="true"></span>
+      <h1 id="hero-title" class="hero__title">Win+Shift+S, and it works. Every time.</h1>
+      <span class="snipframe__size" id="heroSize" aria-hidden="true">0 × 0</span>
+    </div>
+
+    <div class="hero__body">
+      <p class="hero__lede">Snip Pro replaces the Windows Snipping Tool. Press the shortcut, drag a box, and the snip is on your clipboard and saved as a PNG. It's a 0.9&nbsp;MB app that waits in the background on about 3&nbsp;MB of memory, and re-arms the shortcut if Windows ever drops it.</p>
+
+      <div class="keys" aria-label="Keyboard shortcut: Windows key, Shift, S">
+        <kbd class="key key--win"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h6.5v6.5H1zM8.5 1H15v6.5H8.5zM1 8.5h6.5V15H1zM8.5 8.5H15V15H8.5z"/></svg><span class="sr">Windows</span></kbd>
+        <span class="keys__plus" aria-hidden="true">+</span>
+        <kbd class="key key--wide">Shift</kbd>
+        <span class="keys__plus" aria-hidden="true">+</span>
+        <kbd class="key">S</kbd>
+      </div>
+
+      <div class="cta">
+        <a class="btn btn--primary" href="https://github.com/derko510/snip-pro/releases/latest/download/SnipPro.exe">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn btn--ghost" href="https://github.com/derko510/snip-pro">
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="fill"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>
+          View on GitHub
+        </a>
+      </div>
+      <p class="hero__fine">Free and open source. Windows 10 and 11. The exe is unsigned, so SmartScreen may warn you the first time: click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    </div>
+  </section>
+
+  <!-- Demo video -->
+  <section class="video wrap" aria-label="Demo video">
+    <figure class="video__frame" id="videoFrame">
+      <div class="video__empty" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+        <span>Demo video</span>
+      </div>
+      <video id="demoVideo" src="demo.mp4" poster="demo-poster.png" autoplay muted loop playsinline preload="metadata" aria-label="Snip Pro taking a snip with Win+Shift+S"></video>
+    </figure>
+  </section>
+
+  <!-- Interactive demo -->
+  <section class="try wrap" id="try" aria-labelledby="try-title">
+    <div class="section-head">
+      <h2 id="try-title">Take a snip right here</h2>
+      <p>Browsers can't see the Windows key, so this page listens for <kbd class="k">Ctrl</kbd> <kbd class="k">Shift</kbd> <kbd class="k">S</kbd> instead. Drag a box, or pick Window or Full screen from the toolbar. <kbd class="k">Esc</kbd> or right-click cancels.</p>
+    </div>
+
+    <div class="desk" id="desk">
+      <canvas class="desk__screen" id="deskScreen" role="img" aria-label="A pretend Windows desktop with a notes window and a chart window"></canvas>
+
+      <div class="desk__idle" id="deskIdle">
+        <button class="btn btn--primary btn--sm" id="tryBtn" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg>
+          Try it
+        </button>
+        <span class="desk__hint">or press <kbd class="k">Ctrl</kbd> <kbd class="k">Shift</kbd> <kbd class="k">S</kbd></span>
+      </div>
+
+      <div class="snip" id="snip" hidden>
+        <canvas class="snip__layer" id="snipLayer" aria-hidden="true"></canvas>
+        <div class="snip__bar" role="toolbar" aria-label="Snip mode">
+          <button type="button" class="snip__mode" data-mode="rect" aria-pressed="true" title="Rectangle">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="5.5" width="13" height="9" rx="1"/></svg>
+            <span>Rectangle</span>
+          </button>
+          <button type="button" class="snip__mode" data-mode="window" aria-pressed="false" title="Window">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="11" rx="1.5"/><path d="M3.5 7.5h13"/></svg>
+            <span>Window</span>
+          </button>
+          <button type="button" class="snip__mode" data-mode="full" aria-pressed="false" title="Full screen">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg>
+            <span>Full screen</span>
+          </button>
+          <span class="snip__sep" aria-hidden="true"></span>
+          <button type="button" class="snip__close" id="snipClose" aria-label="Cancel snip (Esc)" title="Cancel (Esc)">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+          </button>
+        </div>
+        <p class="snip__tip" id="snipTip">Drag to select an area</p>
+      </div>
+
+      <div class="toast" id="toast" hidden>
+        <a class="toast__thumb" id="toastThumb" download="snip.png" href="#" aria-label="Download this snip as a PNG"></a>
+        <div class="toast__text">
+          <p class="toast__title">Copied to clipboard · saved</p>
+          <p class="toast__meta" id="toastMeta"></p>
+        </div>
+        <button type="button" class="toast__x" id="toastClose" aria-label="Dismiss">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>
+        </button>
+      </div>
+    </div>
+    <p class="sr" aria-live="polite" id="snipLive"></p>
+  </section>
+
+  <!-- Features -->
+  <section class="features wrap" id="features" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">The everyday snipping, done quickly</h2>
+    </div>
+    <ul class="feat">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+        <h3>The screen freezes instantly</h3>
+        <p>The capture happens the moment you press the shortcut, so open menus and tooltips stay in the shot.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="10" height="7" rx="1"/><rect x="10.5" y="11.5" width="10" height="7" rx="1"/></svg>
+        <h3>Rectangle, Window, Full screen</h3>
+        <p>Pick a mode from the small toolbar at the top of the screen, same as you're used to.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h4"/></svg>
+        <h3>Clipboard and PNG</h3>
+        <p>Every snip goes to the clipboard and is saved as a PNG in <code>Pictures\Screenshots</code>. Paste it anywhere straight away.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 20 3.5-1 11-11a1.8 1.8 0 0 0-2.5-2.5l-11 11Z"/><path d="M14.5 7.5l2 2"/></svg>
+        <h3>Markup editor</h3>
+        <p>Pen, highlighter, arrows, rectangles and text. Erase, crop, undo and redo, select and move marks, zoom and pan.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>
+        <h3>Starts with Windows, comes back if stopped</h3>
+        <p>Task Scheduler starts it at sign-in and relaunches it within a minute if it ever stops.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/></svg>
+        <h3>Works over admin windows</h3>
+        <p>Optional. Turn it on in Settings and the shortcut works even when an elevated window is in front.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h6"/></svg>
+        <h3>0.9&nbsp;MB, about 3&nbsp;MB of memory</h3>
+        <p>One Rust exe with no runtime to install. Closing the window keeps the shortcut working.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M13.5 5l-3 14"/></svg>
+        <h3>Free and open source</h3>
+        <p>No account, no telemetry, no upsell. Read the code, build it yourself with <code>cargo build</code>.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- Reliability -->
+  <section class="reliable wrap" id="reliable" aria-labelledby="reliable-title">
+    <div class="section-head">
+      <h2 id="reliable-title">How it stays reliable</h2>
+      <p>On the author's PC, the built-in Snipping Tool crashed 22 times in three days. Each crash was a screenshot that didn't happen. Snip Pro is built so the shortcut has nothing to launch and nothing that can quietly go missing.</p>
+    </div>
+
+    <div class="rel">
+      <div class="rel__col">
+        <h3>When you press the shortcut</h3>
+        <ol class="steps">
+          <li><strong>A keyboard hook catches Win+Shift+S before Windows does.</strong> It runs on its own thread and does no work inside the callback, so Windows never sees it stall.</li>
+          <li><strong>The screen is captured with GDI.</strong> Fast, with no GPU device kept in memory. On HDR monitors it switches to Windows.Graphics.Capture so colours come out right.</li>
+          <li><strong>You drag, and the snip is written to the clipboard.</strong> Writes retry, because other apps sometimes hold the clipboard open. The PNG is saved at the same time.</li>
+        </ol>
+      </div>
+      <div class="rel__col">
+        <h3>When something goes wrong</h3>
+        <ul class="guards">
+          <li><span class="guards__n">10&nbsp;s</span><span>The hook is re-installed every 10 seconds, and after sleep or unlock. Windows silently removes hooks it thinks have stalled.</span></li>
+          <li><span class="guards__n">1&nbsp;min</span><span>If the app stops for any reason, Task Scheduler starts it again within a minute.</span></li>
+          <li><span class="guards__n">0</span><span>Processes launched per snip. The app is already running, so pressing the shortcut has nothing to start.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benchmark -->
+  <section class="bench wrap" id="benchmark" aria-labelledby="bench-title">
+    <div class="section-head">
+      <h2 id="bench-title">Side by side with the Windows Snipping Tool</h2>
+      <p id="benchIntro">A script presses Win+Shift+S, drags a 300 × 200 box and waits for the image to land on the clipboard, alternating between the two tools in blocks of 10. It also checks Snip Pro's log after every snip to confirm which tool took it.</p>
+    </div>
+
+    <div class="bench__body" id="benchBody">
+      <p class="bench__empty">Results haven't been published yet.</p>
+    </div>
+
+    <p class="bench__honest">This is a speed and success test, not proof of how often either tool crashes. The crashes that started this project are rare enough that a run of this size may not catch one. <a href="https://github.com/derko510/snip-pro#stress-test">Read how the stress test works</a>, or run <code>tools/stress.py</code> yourself.</p>
+  </section>
+
+  <!-- Closing download -->
+  <section class="closer wrap" aria-labelledby="closer-title">
+    <h2 id="closer-title">Get Snip Pro</h2>
+    <p>Run <code>SnipPro.exe</code>. It adds itself to the Start menu, registers to start at sign-in, and takes over Win+Shift+S. You can change all of that in Settings.</p>
+    <div class="cta">
+      <a class="btn btn--primary" href="https://github.com/derko510/snip-pro/releases/latest/download/SnipPro.exe">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12"/></svg>
+        Download SnipPro.exe
+      </a>
+      <a class="btn btn--ghost" href="https://github.com/derko510/snip-pro/releases/latest">All releases</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p class="foot__brand">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+      Snip Pro. Free and open source.
+    </p>
+    <p><a href="https://github.com/derko510/snip-pro">Source on GitHub</a></p>
+    <p class="foot__fine">Not affiliated with Microsoft. Windows and Snipping Tool are trademarks of Microsoft Corporation.</p>
+  </div>
+</footer>
+</body>
+</html>

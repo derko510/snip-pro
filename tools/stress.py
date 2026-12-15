@@ -15,7 +15,34 @@ LOCAL = os.environ["LOCALAPPDATA"]
 APP_EXE = os.path.join(LOCAL, r"Programs\SnipPro\SnipPro.exe")
 APP_SETTINGS = os.path.join(LOCAL, r"SnipPro\settings.json")
 SNIP_LOG = os.path.join(LOCAL, r"SnipPro\snip.log")
-SHOTS = os.path.join(os.environ["USERPROFILE"], r"OneDrive\Pictures\Screenshots")
+def screenshot_dirs():
+    """Where snips get saved: Snip Pro's folder and Windows' Screenshots known folder (which can differ)."""
+    dirs = {os.path.join(os.environ["USERPROFILE"], r"OneDrive\Pictures\Screenshots")}
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as k:
+            dirs.add(os.path.expandvars(winreg.QueryValueEx(k, "{B7BEDE81-DF94-4682-A7D8-57A52620B86F}")[0]))
+    except OSError:
+        pass
+    try:
+        dirs.add(json.load(open(APP_SETTINGS, encoding="utf-8-sig")).get("SaveFolder") or "")
+    except (OSError, ValueError):
+        pass
+    return [d for d in dirs if d and os.path.isdir(d)]
+
+def png_size(path):
+    try:
+        with open(path, "rb") as f:
+            h = f.read(24)
+        if h[:8] == b"\x89PNG\r\n\x1a\n":
+            return int.from_bytes(h[16:20], "big"), int.from_bytes(h[20:24], "big")
+    except OSError:
+        pass
+    return None
+
+def is_test_snip(path):
+    sz = png_size(path)
+    return bool(sz) and abs(sz[0] - BW) <= 2 and abs(sz[1] - BH) <= 2
 
 # ---------------------------------------------------------------- input
 class KI(ctypes.Structure):
@@ -169,8 +196,11 @@ def run_block(name, results, n):
                 time.sleep(2); continue
         log0 = snip_count()
         r = one_snip()
-        time.sleep(0.2)
         # Who took it? Snip Pro logs every snip; Windows' tool doesn't. Catches a third tool answering.
+        # The log line can land a little after the clipboard, so give it up to a second.
+        end = time.perf_counter() + 1.0
+        while snip_count() <= log0 and time.perf_counter() < end:
+            time.sleep(0.05)
         r["by_snippro"] = snip_count() > log0
         if r["ok"] and r["by_snippro"] != (name == "snippro"):
             r["ok"] = False; r["wrong_tool"] = True
@@ -195,20 +225,38 @@ def stop_app():
 def other_snippers():
     return ps("(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^(Snipe|ShareX|Greenshot|Lightshot|Flameshot|Snagit)' -or ($_.ProcessName -eq 'SnipPro' -and $_.Path -notlike '*Programs\\SnipPro*') }).ProcessName").split()
 
-def snipping_tool_crashes():
-    out = ps("(Get-WinEvent -FilterHashtable @{LogName='Application'; Id=1000; StartTime=(Get-Date).AddHours(-1)} -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'SnippingTool|ScreenClippingHost' }).Count")
+def crashes_since(t, pattern):
+    since = datetime.datetime.fromtimestamp(t).strftime("%Y-%m-%dT%H:%M:%S")
+    out = ps(f"@(Get-WinEvent -FilterHashtable @{{LogName='Application'; Id=1000; StartTime=[datetime]'{since}'}} -ErrorAction SilentlyContinue | Where-Object {{ $_.Message -match '{pattern}' }}).Count")
     return int(out.strip() or 0)
+
+def app_running():
+    return bool(ps("Get-Process SnipPro -ErrorAction SilentlyContinue | Where-Object { $_.Path -like '*Programs\\SnipPro*' } | Select-Object -First 1 -ExpandProperty Id").strip())
+
+class LASTINPUTINFO(ctypes.Structure):
+    _fields_ = [("cbSize", wt.UINT), ("dwTime", wt.DWORD)]
+
+def idle_seconds():
+    li = LASTINPUTINFO(ctypes.sizeof(LASTINPUTINFO), 0)
+    u32.GetLastInputInfo(ctypes.byref(li))
+    return ((k32.GetTickCount() - li.dwTime) & 0xFFFFFFFF) / 1000
+
+def wait_for_idle(sec):
+    while idle_seconds() < sec:
+        time.sleep(1)
 
 def main():
     results = {}
-    print("starting in 15 s; move the mouse to abort", flush=True)
-    time.sleep(15)
-    shots_before = set(glob.glob(os.path.join(SHOTS, "*")))
+    idle_s = int(os.environ.get("IDLE", "60"))
+    print(f"waiting until mouse and keyboard have been idle for {idle_s} s; afterwards, moving the mouse aborts", flush=True)
+    wait_for_idle(idle_s)
+    dirs = screenshot_dirs()
+    shots_before = {f for d in dirs for f in glob.glob(os.path.join(d, "*"))}
     started = time.time()
+    results["started"] = datetime.datetime.now().isoformat(timespec="seconds")
     backup = APP_SETTINGS + ".stress-backup"
     shutil.copy2(APP_SETTINGS, backup)
     subprocess.run(["schtasks", "/change", "/tn", "SnipPro", "/disable"], capture_output=True)
-    crashes0 = snipping_tool_crashes()
     move(*cursor())
     s = json.load(open(APP_SETTINGS, encoding="utf-8-sig")); s["AutoSave"] = False; s["Mode"] = 0
     json.dump(s, open(APP_SETTINGS, "w"))
@@ -225,7 +273,10 @@ def main():
                 stop_app(); time.sleep(1.2)
                 if name == "snippro": subprocess.Popen([APP_EXE, "--background"]); time.sleep(1.5)
                 run_block(name, results, BLOCK)
-        results["windows_crashes"] = snipping_tool_crashes() - crashes0
+                if name == "snippro" and not app_running():
+                    results["snippro_died"] = results.get("snippro_died", 0) + 1
+                    print("  snippro: process gone after block!", flush=True)
+            json.dump(results, open(OUT, "w"), indent=1)  # keep partial results if anything goes wrong
     except Abort as e:
         results["aborted"] = str(e); print("ABORTED:", e, flush=True)
     finally:
@@ -233,12 +284,16 @@ def main():
         shutil.copy2(backup, APP_SETTINGS); os.remove(backup)
         subprocess.run(["schtasks", "/change", "/tn", "SnipPro", "/enable"], capture_output=True)
         subprocess.Popen([APP_EXE, "--background"])
-        # Windows' tool auto-saves each snip: remove only files it created during this test.
-        new = [f for f in set(glob.glob(os.path.join(SHOTS, "*"))) - shots_before if os.path.getctime(f) >= started - 1 and os.path.basename(f).startswith("Screenshot")]
+        results["ended"] = datetime.datetime.now().isoformat(timespec="seconds")
+        results["windows_crashes"] = crashes_since(started, "SnippingTool|ScreenClippingHost")
+        results["snippro_crashes"] = crashes_since(started, "SnipPro")
+        # Windows' tool auto-saves each snip: remove only the 300x200 test images created during this test.
+        new = [f for d in dirs for f in glob.glob(os.path.join(d, "*"))
+               if f not in shots_before and os.path.getctime(f) >= started - 1 and is_test_snip(f)]
         for f in new:
             try: os.remove(f)
             except OSError: pass
-        results["removed_windows_autosaves"] = len(new)
+        results["removed_test_snips"] = len(new)
         json.dump(results, open(OUT, "w"), indent=1)
         print("done; results in", OUT, flush=True)
 

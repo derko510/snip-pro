@@ -122,7 +122,11 @@ impl Toast {
 
     fn init_window(&mut self, hwnd: HWND) {
         unsafe {
-            let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+            // Kept out of screenshots so it never lands in the next snip. SNIPPRO_DEMO=1 leaves it
+            // visible to screen recorders (used to record the demo video).
+            if std::env::var_os("SNIPPRO_DEMO").is_none() {
+                let _ = SetWindowDisplayAffinity(hwnd, WDA_EXCLUDEFROMCAPTURE);
+            }
             let pref: u32 = DWMWCP_ROUND.0 as u32;
             let _ = DwmSetWindowAttribute(
                 hwnd,

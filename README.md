@@ -2,6 +2,10 @@
 
 A fast, dependable replacement for the Windows Snipping Tool. Press **Win+Shift+S**, drag, done.
 
+**Website:** [snip-pro.vercel.app](https://snip-pro.vercel.app) (try a snip in your browser) · **Download:** [SnipPro.exe](https://github.com/derko510/snip-pro/releases/latest/download/SnipPro.exe)
+
+![Snip Pro demo: Win+Shift+S, drag a box, then mark it up](docs/demo.gif)
+
 ## Why I built it
 
 I take a lot of screenshots, and Win+Shift+S kept failing on me. Sometimes nothing happened. Sometimes it just captured an error. When I looked at the Windows event log, the built-in Snipping Tool had crashed 22 times in three days, and every crash was a screenshot I didn't get.
@@ -33,6 +37,9 @@ If the release is unsigned, Windows SmartScreen may warn you the first time. Cli
 
 ## Build
 
+The website is in `web/` (static HTML/CSS/JS, deployed on Vercel). `tools/record_demo.py` records the demo video.
+
+
 You need Rust (stable, MSVC toolchain).
 
 ```powershell
@@ -46,16 +53,16 @@ The original C# (.NET 8) version is still in the repo root and was released as v
 
 ## Stress test
 
-`tools/stress.py` is a live A/B test against Windows' Snipping Tool. It presses Win+Shift+S, drags a 300×200 box and waits for the image on the clipboard, alternating the two tools in blocks of 10. It takes over the mouse and keyboard for about 9 minutes, stops if you move the mouse, refuses to run while another screenshot tool is open, and checks Snip Pro's log after every snip to confirm which tool took it.
+`tools/stress.py` is a live A/B test against Windows' Snipping Tool. It presses Win+Shift+S, drags a 300×200 box and waits for the image on the clipboard, alternating the two tools in blocks of 10. It waits until you've left the PC idle for a minute, takes over the mouse and keyboard (about 9 minutes at the default 100 snips per tool; `RUNS=1000` takes about an hour), stops if you move the mouse, refuses to run while another screenshot tool is open, and checks Snip Pro's log after every snip to confirm which tool took it.
 
-Latest run (Dec 14 2026, Windows 11, 2560×1440, 200 snips; raw data in [`tools/results`](tools/results)):
+Latest run (Dec 15 2026, Windows 11, 2560×1440, **2,000 snips** over 56 minutes; raw data in [`tools/results`](tools/results)):
 
-| | Snips that worked | Selection overlay appears (median / p95 / worst) | Snip on clipboard (median / worst) |
-| --- | --- | --- | --- |
-| Windows Snipping Tool | 100/100 | 294 / 304 / 316 ms | 676 / 719 ms |
-| **Snip Pro 1.1.1** | **100/100** | **70 / 81 / 92 ms** | **392 / 411 ms** |
+| | Snips that worked | Selection overlay appears (median / p95 / p99 / worst) | Snip on clipboard (median / p95 / worst) | Crashes |
+| --- | --- | --- | --- | --- |
+| Windows Snipping Tool | 999/1000 | 294 / 330 / 450 / 1016 ms | 672 / 732 / 1394 ms | 0 |
+| **Snip Pro 1.1.1** | **1000/1000** | **72 / 90 / 112 / 166 ms** | **394 / 423 / 591 ms** | 0 |
 
-Neither tool crashed or missed a snip in this run, so it shows speed rather than reliability: the Snipping Tool crashes that started this project (22 in three days) are too rare to show up in 100 tries.
+Windows' one miss: its overlay opened, but no image reached the clipboard within 5 seconds. Snip Pro's selection overlay is about 4× faster to appear, its slowest one (166 ms) was quicker than Windows' typical one (294 ms), and snips typically reached the clipboard about 280 ms sooner. Neither tool crashed, so this shows speed and consistency more than crash-resistance: the Snipping Tool crashes that started this project (22 in three days) didn't happen once in these 1,000 snips.
 
 ## Shortcuts
 

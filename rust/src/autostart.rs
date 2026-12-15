@@ -152,7 +152,8 @@ pub fn ensure_start_menu() {
         return;
     };
     let exe_str = exe.to_string_lossy().into_owned();
-    if should_skip_start_menu(&exe_str) {
+    // A copy run with its own data folder (tests, demo recording) must not re-point the real shortcut.
+    if should_skip_start_menu(&exe_str) || std::env::var_os("SNIPPRO_DIR").is_some() {
         return;
     }
     let Some(lnk_path) = start_menu_link_path() else {
@@ -277,7 +278,8 @@ pub fn session_marker() -> String {
 }
 
 pub(crate) fn should_skip_start_menu(exe_path: &str) -> bool {
-    exe_path.to_ascii_lowercase().contains("\\target\\")
+    let p = exe_path.to_ascii_lowercase();
+    p.contains("\\target\\") || p.contains("\\cargo-targets\\")
 }
 
 pub(crate) fn start_menu_link_path() -> Option<PathBuf> {
